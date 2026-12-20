@@ -1,0 +1,154 @@
+{
+  "action": "Do not employ this relevant person at the relevant industrial undertaking on a new hiring.",
+  "actor": "Proprietor of a relevant industrial undertaking",
+  "anchor": "s6BA_5",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "day": "The hiring is on or after 1 May 2001, the day appointed by Cap. 59AH for subsection (5).",
+    "expired": "That relevant certificate has expired at the relevant time under subsection (6).",
+    "issued": "A relevant certificate was issued to this person for the safety training course relating to this undertaking.",
+    "newHiring": "The proprietor is commencing new employment of this person at this undertaking rather than continuing existing employment under paragraph (b).",
+    "relevantPerson": "This person and undertaking fall within subsection (1), an applicable subsection (2) notice and Schedule 4."
+  },
+  "limit": "Restricted to initial hiring under paragraph (a). Continuing employment on 1 May 2001 or mid-employment expiry with a 1-month grace period belongs to paragraph (b), prosecution and the subsection (13) reasonable-belief defence belong to (12)-(13), and an equivalent document under subsection (1) applies only to subsection (7)(a).",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 6BA(5)(a)",
+  "quote": {
+    "en": "shall not employ at the undertaking a relevant person who has not been issued a relevant certificate or whose relevant certificate has expired",
+    "zh": "任何有關工業經營的東主均不得於該工業經營中僱用未獲發給有關證明書或所持的有關證明書的有效期已屆滿的有關人士"
+  },
+  "reason": "On or after the appointed day, paragraph (a) bars hiring a relevant person either when no relevant certificate has been issued or when an issued relevant certificate has expired, whereas an issued and unexpired certificate falls outside this prohibition.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "hiring",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "day": true,
+        "issued": false,
+        "newHiring": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "No relevant certificate has been issued.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "day": true,
+        "expired": true,
+        "issued": true,
+        "newHiring": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "A relevant certificate was issued but has expired.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "day": true,
+        "expired": false,
+        "issued": true,
+        "newHiring": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Near miss: relevant certificate was issued and remains unexpired.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "day": false,
+        "issued": false,
+        "newHiring": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Boundary: hiring before the 1 May 2001 appointed day.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "day": true,
+        "expired": true,
+        "issued": true,
+        "newHiring": false,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Continuing employment falls under paragraph (b) rather than paragraph (a).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "day": true,
+        "issued": false,
+        "newHiring": true,
+        "relevantPerson": false,
+        "scope": true
+      },
+      "note": "Person or undertaking is outside the subsection (2) notice scope.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "day": true,
+        "issued": true,
+        "newHiring": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Certificate issuance is known, but expiry status has not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "day": true,
+        "newHiring": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Neither certificate issuance nor expiry has been verified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "day": true,
+        "issued": false,
+        "newHiring": true,
+        "relevantPerson": true
+      },
+      "note": "Operative version scope not yet confirmed.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "day",
+    "newHiring",
+    "relevantPerson",
+    [
+      "any",
+      [
+        "not",
+        "issued"
+      ],
+      "expired"
+    ]
+  ]
+}
