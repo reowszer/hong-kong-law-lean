@@ -15,6 +15,15 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : EconomicGates.validCurrencyIssue111 true 100 99 .hksarGovernment = false := by decide
+example : EconomicGates.validCurrencyIssue111 true 100 100 .hksarGovernment = true := by decide
+example : EconomicGates.threePercentRegime121 ⟨.decidedUpon, 19900601, 20470630, false, false, false, false, false, false, false, false⟩ = false := by decide
+example : EconomicGates.recognizedStraddling120 ⟨.decidedUpon, 19900601, 20470630, false, false, false, false, false, false, false, false⟩ = true := by decide
+example : EconomicGates.chargeableThreePercentAtAssessment121 ⟨.granted, 19850527, 20470630, false, false, false, false, false, false, false, false⟩ 20470701 true = false := by decide
+example : EconomicGates.hksarMayDesignate134_3 true false ⟨true, true⟩ = false := by decide
+example : EconomicGates.hksarMayDesignate134_3 true true ⟨true, true⟩ = true := by decide
+example : EconomicGates.hksarMayIssueForeignPermit134_4 true false .hksarForeignNoMainland133 = false := by decide
+example : EconomicGates.hksarMayIssueForeignPermit134_4 true true .hksarForeignNoMainland133 = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -101,6 +110,18 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
+#print axioms HKLaw.EconomicGates.underbacked_issue_barred111
+#print axioms HKLaw.EconomicGates.bank_issue_requires_all_four_gates111
+#print axioms HKLaw.EconomicGates.regime121_implies_recognition120
+#print axioms HKLaw.EconomicGates.decision_to_grant_counts_for_120_not_121
+#print axioms HKLaw.EconomicGates.interrupted_or_transferred_holding_ends_122
+#print axioms HKLaw.EconomicGates.lease_window_boundaries_120_to_123
+#print axioms HKLaw.EconomicGates.foreign_warship_requires_cpg_permission126
+#print axioms HKLaw.EconomicGates.commercial_vessel_needs_no_warship_permission126
+#print axioms HKLaw.EconomicGates.aviation_citations_132_to_134_recorded
+#print axioms HKLaw.EconomicGates.mainland_route_excludes_133_and_134_4
+#print axioms HKLaw.EconomicGates.license_vs_designation_and_foreign_permit_boundaries
+#print axioms HKLaw.EconomicGates.local_airline_requires_both_limbs
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals
