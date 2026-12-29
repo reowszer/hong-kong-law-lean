@@ -1,4 +1,4 @@
-import HKLaw.PairedReview
+import HKLaw
 
 /-! Smoke checks and axiom verification for `HKLaw.PairedReview`. -/
 open HKLaw
