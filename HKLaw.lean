@@ -56,6 +56,8 @@ import HKLaw.Links
 import HKLaw.MainSectionDifferences
 import HKLaw.MissingReview
 import HKLaw.NormData
+import HKLaw.OrdinanceTierClassification
+import HKLaw.OrdinanceTierLists
 import HKLaw.Paired
 import HKLaw.PairedReview
 import HKLaw.PropertyImmigLedger
